@@ -31,5 +31,11 @@ def demo():
 def modules():
     return jsonify(modules=['Upload image', 'Run analysis', 'View heatmap', 'Download report'])
 
+try:
+    from .workspace import register
+except ImportError:
+    from workspace import register
+register(app)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=os.getenv("FLASK_DEBUG") == "1")
